@@ -198,6 +198,47 @@ footer b{color:var(--ink2);font-family:Archivo}
  .hverdict h1{font-size:27px}footer .wrap{grid-template-columns:1fr}.tabs{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- value KPI tab ---- */
+.evi-hero{display:flex;flex-direction:column}
+.evi-num{font-family:Archivo;font-weight:900;font-size:58px;line-height:1;margin-top:4px}
+.evi-band{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.kpi-panel{padding:18px}
+.kpi-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
+.kpi-head h3{font-size:15px;color:var(--ink);margin-top:3px}
+.kpi-headnums{display:flex;gap:18px;text-align:right;white-space:nowrap}
+.kpi-headnums span{font-family:'IBM Plex Mono';font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kpi-headnums b{font-family:Archivo;font-size:15px;color:var(--ink)}
+.kpi-row{display:grid;grid-template-columns:1.9fr 1.25fr .85fr 1.05fr 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.kpi-row:last-child{border-bottom:0}
+.kpi-meta b{display:block;color:var(--ink2);font-family:Archivo;font-size:13px}
+.kpi-meta span{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono'}
+.kpi-in{display:flex;gap:5px;flex-wrap:wrap}
+.kpi-in .auto{font-family:'IBM Plex Mono';font-size:10px;color:var(--muted);background:var(--paper);padding:4px 9px;border-radius:5px}
+.kin{width:88px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-family:'IBM Plex Mono';font-size:12px;background:#fff}
+.kin:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.wtin{width:46px}
+.kpi-val{font-family:Archivo;font-weight:700;color:var(--ink);font-size:13px}
+.kpi-tgt{font-family:'IBM Plex Mono';font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.kpi-score{display:flex;align-items:center;gap:8px}
+.kbar{flex:1;height:7px;background:var(--paperdim);border-radius:4px;overflow:hidden}.kbar i{display:block;height:100%}
+.kpi-score b{font-family:'IBM Plex Mono';font-size:12px;width:26px;text-align:right}
+@media(max-width:880px){.kpi-row{grid-template-columns:1fr 1fr;gap:8px}.kpi-headnums{flex-direction:column;gap:3px}}
+
+/* ---- workforce pyramid ---- */
+.pyr-card{background:linear-gradient(170deg,#102A30,#16383F);border-radius:14px;padding:22px 24px;margin-bottom:20px;color:#EAEFEC}
+.pyr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.pyr-head h3{font-size:17px;color:#fff}
+.pyr-head .sub{font-size:12px;color:#9FBAB5;margin-top:2px;font-family:'IBM Plex Mono'}
+.pyr-chips{display:flex;gap:5px;flex-wrap:wrap}
+.pyr-chip{font-family:'IBM Plex Mono';font-size:11px;color:#9FBAB5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:7px;cursor:pointer;transition:.15s}
+.pyr-chip:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.pyr-chip.on{background:var(--amber);color:#1c1205;border-color:var(--amber);font-weight:600}
+.pyr-body{display:flex;justify-content:center;padding:6px 0}
+.pyr-svg{width:100%;max-width:560px}
+.pyr-card .rationale{border-top-color:rgba(255,255,255,.14);color:#DCE9E6}
+.pyr-card .rationale .read{color:#9FBAB5}
+.pyr-card .rationale .why{color:#E7B26A}
 </style>
 </head>
 <body>
@@ -207,6 +248,7 @@ footer b{color:var(--ink2);font-family:Archivo}
   <button class="tab on" data-v="overview">Overview</button>
   <button class="tab" data-v="trends">Trends</button>
   <button class="tab" data-v="costvalue">Cost&times;Value</button>
+  <button class="tab" data-v="kpi">Value KPIs</button>
   <button class="tab" data-v="decisions">Decisions</button>
   <button class="tab" data-v="input"><span class="lock">🔒</span> C&amp;B &amp; Headcount Input</button>
  </div>
@@ -253,6 +295,11 @@ footer b{color:var(--ink2);font-family:Archivo}
    <button class="cad" data-cad="quarterly">Quarterly</button>
    <button class="cad" data-cad="yearly">Yearly</button>
   </div>
+  <div class="pyr-card" id="pyrCard">
+   <div class="pyr-head"><div><h3>Workforce pyramid &mdash; Workers / Staff / Management</h3><div class="sub" id="pyrSub"></div></div><div class="pyr-chips" id="pyrChips"></div></div>
+   <div class="pyr-body"><div class="pyr-svg" id="pyrSvg"></div></div>
+   <div class="rationale" id="rPyr"></div>
+  </div>
   <div class="cards c2">
    <div class="chartbox"><h3>Operational-staff (Q3) share</h3><div class="sub">% of the roster in supervision / QC / IE. Dashed line = ~10% healthy floor.</div><div class="cc"><canvas id="tQ3"></canvas></div><div class="rationale" id="rQ3"></div></div>
    <div class="chartbox"><h3>Operations : Support balance</h3><div class="sub">(Q1+Q3) vs (Q2+Q4). Shaded band = healthy 3.5–5.0 zone.</div><div class="cc"><canvas id="tOS"></canvas></div><div class="rationale" id="rOS"></div></div>
@@ -272,6 +319,23 @@ footer b{color:var(--ink2);font-family:Archivo}
    <div class="rationale"><span class="why">Why this view</span>Headcount hides the real story: a segment can be 4% of people but a fifth of payroll. Plotting cost against value tells you where money is well spent (high value) versus where it needs governing (high cost, lower value) — and where under-spend is quietly costing more than it saves.</div></div>
    <div class="cards" id="deccards"></div>
   </div>
+ </div></section>
+</div>
+
+<!-- ============ VALUE KPIs ============ -->
+<div class="view" data-view="kpi">
+ <section><div class="wrap">
+  <div class="shead"><span class="n">&mdash;</span><div><h2>Cost &amp; Value KPIs &mdash; the ECM Value Index</h2><p>Cost alone is a trap: it makes every workforce look like an expense. ECM defines <em>value</em> separately for each quadrant &mdash; production, reliability, productivity, governance &mdash; and combines them into one board-level score.</p></div></div>
+  <div class="card" style="border-left:4px solid var(--amber);margin-bottom:22px"><span class="eyebrow">The principle</span><p style="margin:8px 0 0;font-size:13.5px">Most workforce models fail because they measure cost only. Each ECM quadrant creates value through a different mechanism, so it needs its own KPIs. The cost side is read straight from the master file; enter your operational figures below to build the value side (defaults are illustrative placeholders). Each KPI is scored against its target, averaged into a quadrant <b>Value Score</b>, and weighted into the <b>ECM Value Index (EVI)</b>.</p></div>
+  <div class="cards c2" style="align-items:start;margin-bottom:22px">
+   <div class="card evi-hero"><span class="eyebrow">ECM Value Index</span><div class="evi-num" id="eviScore">&mdash;</div><div class="evi-band" id="eviBand"></div>
+    <table class="tbl" style="margin-top:14px"><thead><tr><th>Quadrant</th><th>Weight</th><th>Score</th><th>Contribution</th></tr></thead><tbody id="eviTable"></tbody></table>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted);font-family:'IBM Plex Mono'">EVI = &Sigma; (quadrant score &times; weight) &middot; weights editable</div></div>
+   <div class="chartbox"><h3>Cost vs Value by quadrant</h3><div class="sub">Cost share of payroll (auto) against the value score you build below. High cost + low value = look here first.</div><div class="cc" style="height:300px"><canvas id="cvChart"></canvas></div>
+    <div class="rationale"><span class="why">How to read it</span>A quadrant whose value bar sits well above its cost bar is earning its keep; one where cost towers over value is the review candidate. Q1 carries most cost <em>and</em> most production value &mdash; that is expected. Watch for support quadrants whose value score lags their cost.</div></div>
+  </div>
+  <div id="kpiPanels" class="cards"></div>
+  <div style="margin-top:16px;display:flex;gap:8px"><button class="btn ghost" id="kpiReset">Reset to defaults</button></div>
  </div></section>
 </div>
 
@@ -340,7 +404,7 @@ footer b{color:var(--ink2);font-family:Archivo}
 </div></footer>
 
 <script>
-const SEED={"meta": {"company": "Panda Shoes Group", "baseline": "Jan 2026", "latestLabel": "Jun 2026", "total": 1591, "units": 4, "healthyOpsSupport": 4.0, "healthyQ3": 10.0, "healthyQ4Max": 7.0}, "latest": {"meta": {"total": 1591, "payroll": 23954517.0, "company": "Panda Shoes Group", "asof": "Jun 2026", "units": 4}, "seg_coded": {"Q1": {"head": 1350, "cost": 18678314.0, "avg": 13835.788148148149}, "Q2": {"head": 83, "cost": 1126224.0, "avg": 13568.963855421687}, "Q3": {"head": 100, "cost": 2279970.0, "avg": 23749.6875}, "Q4": {"head": 58, "cost": 1870009.0, "avg": 35283.188679245286}}, "seg_recl": {"Q1": {"head": 1043, "cost": 15915814.0, "avg": 15259.649089165867}, "Q2": {"head": 390, "cost": 3888724.0, "avg": 9971.08717948718}, "Q3": {"head": 100, "cost": 2279970.0, "avg": 23749.6875}, "Q4": {"head": 58, "cost": 1870009.0, "avg": 35283.188679245286}}, "tiers": {"Worker": 1433, "Staff": 138, "Mgmt": 20}, "ratios": {"ops_support": 10.3, "direct_indirect": 16.3, "labour_staff": 9.1, "q4_pct": 3.6, "mgmt_pct": 1.3, "span": 13.5}, "bench": {"ops_support": 4.0, "direct_indirect": 5.0, "labour_staff": 5.5, "q4_pct": 6.0, "mgmt_pct": 2.5, "span": 28}, "units": [{"name": "PANDA SHOES INDUSTRY LIMITED", "n": 1096, "Q1": 82.3, "Q2": 3.6, "Q3": 8.9, "Q4": 5.3, "cost": 18954299.0}, {"name": "NUTUN-ERA SHOES COMPANY LIMITED", "n": 259, "Q1": 95.4, "Q2": 4.2, "Q3": 0.4, "Q4": 0.0, "cost": 2604900.0}, {"name": "PANDA SHOES INDUSTRY LIMITED-2", "n": 226, "Q1": 88.9, "Q2": 10.2, "Q3": 0.9, "Q4": 0.0, "cost": 2246015.0}, {"name": "PANDA GARDEN", "n": 10, "Q1": 0.0, "Q2": 100.0, "Q3": 0.0, "Q4": 0.0, "cost": 149303.0}], "hiring": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "Q1": [48, 72, 68, 68, 106, 110, 198, 165, 2, 224, 244], "Q2": [1, 3, 1, 6, 2, 7, 4, 5, 4, 21, 27], "Q3": [9, 15, 13, 6, 3, 3, 4, 6, 2, 10, 5], "Q4": [1, 2, 1, 3, 2, 2, 3, 4, 9, 16, 8]}, "cum": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "ops_support": [11.5, 13.3, 16.3, 13.6, 15.4, 14.8, 16.9, 17.2, 14.0, 11.3, 10.3], "q3_share": [24.1, 21.0, 19.6, 17.0, 13.8, 11.6, 9.2, 8.1, 8.2, 7.3, 6.3], "total": [137, 229, 312, 395, 508, 630, 839, 1019, 1036, 1307, 1591]}, "tenure": [{"b": "<1y", "n": 524}, {"b": "1-3y", "n": 84}, {"b": "3-5y", "n": 471}, {"b": "5-10y", "n": 412}, {"b": "10y+", "n": 100}], "grades": [{"g": "G1", "n": 253}, {"g": "G2", "n": 344}, {"g": "G3", "n": 496}, {"g": "G4", "n": 164}, {"g": "G5", "n": 24}, {"g": "G6", "n": 307}], "findings": {"qc_people": 11, "operators": 1350, "qc_ratio": 123, "asst_op": 307, "asst_grade": 6, "asst_pay": 8998}, "cxv": [{"q": "Q1", "value": 4, "cost": 13836, "head": 1350, "dec": "Retain"}, {"q": "Q2", "value": 2, "cost": 13569, "head": 83, "dec": "Monitor"}, {"q": "Q3", "value": 5, "cost": 23750, "head": 100, "dec": "Invest"}, {"q": "Q4", "value": 3, "cost": 35283, "head": 58, "dec": "Review"}], "index_components": {"Overhead efficiency": 90, "Operational support (Q3)": 63, "Structural balance": 49, "Management leanness": 65}, "index": 67, "trajectory": {"recent_q3": 2.7, "older_q3": 8.2, "recent_n": 555, "older_n": 1036}, "q3share": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "pct": [15.3, 16.3, 15.7, 7.2, 2.7, 2.5, 1.9, 3.3, 11.8, 3.7, 1.8], "band": 10}}, "series": {"monthly": [{"total": 1383, "head": {"Q1": 1177, "Q2": 61, "Q3": 95, "Q4": 50}, "opsSupport": 11.46, "q3pct": 6.9, "q4pct": 3.6, "directIndirect": 19.3, "cost": null, "payroll": null, "label": "Jan 26", "recon": true}, {"total": 1404, "head": {"Q1": 1195, "Q2": 63, "Q3": 95, "Q4": 51}, "opsSupport": 11.32, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 19.0, "cost": null, "payroll": null, "label": "Feb 26", "recon": true}, {"total": 1410, "head": {"Q1": 1199, "Q2": 64, "Q3": 96, "Q4": 51}, "opsSupport": 11.26, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 18.7, "cost": null, "payroll": null, "label": "Mar 26", "recon": true}, {"total": 1497, "head": {"Q1": 1282, "Q2": 65, "Q3": 96, "Q4": 54}, "opsSupport": 11.58, "q3pct": 6.4, "q4pct": 3.6, "directIndirect": 19.7, "cost": null, "payroll": null, "label": "Apr 26", "recon": true}, {"total": 1502, "head": {"Q1": 1282, "Q2": 67, "Q3": 98, "Q4": 55}, "opsSupport": 11.31, "q3pct": 6.5, "q4pct": 3.7, "directIndirect": 19.1, "cost": null, "payroll": null, "label": "May 26", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "Jun 26", "recon": true}], "quarterly": [{"total": 1036, "head": {"Q1": 882, "Q2": 35, "Q3": 85, "Q4": 34}, "opsSupport": 14.01, "q3pct": 8.2, "q4pct": 3.3, "directIndirect": 25.2, "cost": null, "payroll": null, "label": "Q4 24", "recon": true}, {"total": 1041, "head": {"Q1": 882, "Q2": 38, "Q3": 86, "Q4": 35}, "opsSupport": 13.26, "q3pct": 8.3, "q4pct": 3.4, "directIndirect": 23.2, "cost": null, "payroll": null, "label": "Q1 25", "recon": true}, {"total": 1067, "head": {"Q1": 902, "Q2": 39, "Q3": 88, "Q4": 38}, "opsSupport": 12.86, "q3pct": 8.2, "q4pct": 3.6, "directIndirect": 23.1, "cost": null, "payroll": null, "label": "Q2 25", "recon": true}, {"total": 1082, "head": {"Q1": 902, "Q2": 44, "Q3": 93, "Q4": 43}, "opsSupport": 11.44, "q3pct": 8.6, "q4pct": 4.0, "directIndirect": 20.5, "cost": null, "payroll": null, "label": "Q3 25", "recon": true}, {"total": 1307, "head": {"Q1": 1106, "Q2": 56, "Q3": 95, "Q4": 50}, "opsSupport": 11.33, "q3pct": 7.3, "q4pct": 3.8, "directIndirect": 19.8, "cost": null, "payroll": null, "label": "Q4 25", "recon": true}, {"total": 1410, "head": {"Q1": 1199, "Q2": 64, "Q3": 96, "Q4": 51}, "opsSupport": 11.26, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 18.7, "cost": null, "payroll": null, "label": "Q1 26", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "Q2 26", "recon": true}], "yearly": [{"total": 395, "head": {"Q1": 301, "Q2": 13, "Q3": 67, "Q4": 14}, "opsSupport": 13.63, "q3pct": 17.0, "q4pct": 3.5, "directIndirect": 23.2, "cost": null, "payroll": null, "label": "2019", "recon": true}, {"total": 508, "head": {"Q1": 407, "Q2": 15, "Q3": 70, "Q4": 16}, "opsSupport": 15.39, "q3pct": 13.8, "q4pct": 3.1, "directIndirect": 27.1, "cost": null, "payroll": null, "label": "2020", "recon": true}, {"total": 630, "head": {"Q1": 517, "Q2": 22, "Q3": 73, "Q4": 18}, "opsSupport": 14.75, "q3pct": 11.6, "q4pct": 2.9, "directIndirect": 23.5, "cost": null, "payroll": null, "label": "2021", "recon": true}, {"total": 839, "head": {"Q1": 715, "Q2": 26, "Q3": 77, "Q4": 21}, "opsSupport": 16.85, "q3pct": 9.2, "q4pct": 2.5, "directIndirect": 27.5, "cost": null, "payroll": null, "label": "2022", "recon": true}, {"total": 1019, "head": {"Q1": 880, "Q2": 31, "Q3": 83, "Q4": 25}, "opsSupport": 17.2, "q3pct": 8.1, "q4pct": 2.5, "directIndirect": 28.4, "cost": null, "payroll": null, "label": "2023", "recon": true}, {"total": 1036, "head": {"Q1": 882, "Q2": 35, "Q3": 85, "Q4": 34}, "opsSupport": 14.01, "q3pct": 8.2, "q4pct": 3.3, "directIndirect": 25.2, "cost": null, "payroll": null, "label": "2024", "recon": true}, {"total": 1307, "head": {"Q1": 1106, "Q2": 56, "Q3": 95, "Q4": 50}, "opsSupport": 11.33, "q3pct": 7.3, "q4pct": 3.8, "directIndirect": 19.8, "cost": null, "payroll": null, "label": "2025", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "2026", "recon": true}]}};
+const SEED={"meta": {"company": "Panda Shoes Group", "baseline": "Jan 2026", "latestLabel": "Jun 2026", "total": 1591, "units": 4, "healthyOpsSupport": 4.0, "healthyQ3": 10.0, "healthyQ4Max": 7.0}, "latest": {"meta": {"total": 1591, "payroll": 23954517.0, "company": "Panda Shoes Group", "asof": "Jun 2026", "units": 4}, "seg_coded": {"Q1": {"head": 1350, "cost": 18678314.0, "avg": 13835.788148148149}, "Q2": {"head": 83, "cost": 1126224.0, "avg": 13568.963855421687}, "Q3": {"head": 100, "cost": 2279970.0, "avg": 23749.6875}, "Q4": {"head": 58, "cost": 1870009.0, "avg": 35283.188679245286}}, "seg_recl": {"Q1": {"head": 1043, "cost": 15915814.0, "avg": 15259.649089165867}, "Q2": {"head": 390, "cost": 3888724.0, "avg": 9971.08717948718}, "Q3": {"head": 100, "cost": 2279970.0, "avg": 23749.6875}, "Q4": {"head": 58, "cost": 1870009.0, "avg": 35283.188679245286}}, "tiers": {"Worker": 1433, "Staff": 138, "Mgmt": 20}, "ratios": {"ops_support": 10.3, "direct_indirect": 16.3, "labour_staff": 9.1, "q4_pct": 3.6, "mgmt_pct": 1.3, "span": 13.5}, "bench": {"ops_support": 4.0, "direct_indirect": 5.0, "labour_staff": 5.5, "q4_pct": 6.0, "mgmt_pct": 2.5, "span": 28}, "units": [{"name": "PANDA SHOES INDUSTRY LIMITED", "n": 1096, "Q1": 82.3, "Q2": 3.6, "Q3": 8.9, "Q4": 5.3, "cost": 18954299.0}, {"name": "NUTUN-ERA SHOES COMPANY LIMITED", "n": 259, "Q1": 95.4, "Q2": 4.2, "Q3": 0.4, "Q4": 0.0, "cost": 2604900.0}, {"name": "PANDA SHOES INDUSTRY LIMITED-2", "n": 226, "Q1": 88.9, "Q2": 10.2, "Q3": 0.9, "Q4": 0.0, "cost": 2246015.0}, {"name": "PANDA GARDEN", "n": 10, "Q1": 0.0, "Q2": 100.0, "Q3": 0.0, "Q4": 0.0, "cost": 149303.0}], "hiring": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "Q1": [48, 72, 68, 68, 106, 110, 198, 165, 2, 224, 244], "Q2": [1, 3, 1, 6, 2, 7, 4, 5, 4, 21, 27], "Q3": [9, 15, 13, 6, 3, 3, 4, 6, 2, 10, 5], "Q4": [1, 2, 1, 3, 2, 2, 3, 4, 9, 16, 8]}, "cum": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "ops_support": [11.5, 13.3, 16.3, 13.6, 15.4, 14.8, 16.9, 17.2, 14.0, 11.3, 10.3], "q3_share": [24.1, 21.0, 19.6, 17.0, 13.8, 11.6, 9.2, 8.1, 8.2, 7.3, 6.3], "total": [137, 229, 312, 395, 508, 630, 839, 1019, 1036, 1307, 1591]}, "tenure": [{"b": "<1y", "n": 524}, {"b": "1-3y", "n": 84}, {"b": "3-5y", "n": 471}, {"b": "5-10y", "n": 412}, {"b": "10y+", "n": 100}], "grades": [{"g": "G1", "n": 253}, {"g": "G2", "n": 344}, {"g": "G3", "n": 496}, {"g": "G4", "n": 164}, {"g": "G5", "n": 24}, {"g": "G6", "n": 307}], "findings": {"qc_people": 11, "operators": 1350, "qc_ratio": 123, "asst_op": 307, "asst_grade": 6, "asst_pay": 8998}, "cxv": [{"q": "Q1", "value": 4, "cost": 13836, "head": 1350, "dec": "Retain"}, {"q": "Q2", "value": 2, "cost": 13569, "head": 83, "dec": "Monitor"}, {"q": "Q3", "value": 5, "cost": 23750, "head": 100, "dec": "Invest"}, {"q": "Q4", "value": 3, "cost": 35283, "head": 58, "dec": "Review"}], "index_components": {"Overhead efficiency": 90, "Operational support (Q3)": 63, "Structural balance": 49, "Management leanness": 65}, "index": 67, "trajectory": {"recent_q3": 2.7, "older_q3": 8.2, "recent_n": 555, "older_n": 1036}, "q3share": {"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "pct": [15.3, 16.3, 15.7, 7.2, 2.7, 2.5, 1.9, 3.3, 11.8, 3.7, 1.8], "band": 10}}, "series": {"monthly": [{"total": 1383, "head": {"Q1": 1177, "Q2": 61, "Q3": 95, "Q4": 50}, "opsSupport": 11.46, "q3pct": 6.9, "q4pct": 3.6, "directIndirect": 19.3, "tiers": {"W": 1238, "S": 126, "M": 19, "total": 1383}, "cost": null, "payroll": null, "label": "Jan 26", "recon": true}, {"total": 1404, "head": {"Q1": 1195, "Q2": 63, "Q3": 95, "Q4": 51}, "opsSupport": 11.32, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 19.0, "tiers": {"W": 1258, "S": 127, "M": 19, "total": 1404}, "cost": null, "payroll": null, "label": "Feb 26", "recon": true}, {"total": 1410, "head": {"Q1": 1199, "Q2": 64, "Q3": 96, "Q4": 51}, "opsSupport": 11.26, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 18.7, "tiers": {"W": 1263, "S": 128, "M": 19, "total": 1410}, "cost": null, "payroll": null, "label": "Mar 26", "recon": true}, {"total": 1497, "head": {"Q1": 1282, "Q2": 65, "Q3": 96, "Q4": 54}, "opsSupport": 11.58, "q3pct": 6.4, "q4pct": 3.6, "directIndirect": 19.7, "tiers": {"W": 1347, "S": 131, "M": 19, "total": 1497}, "cost": null, "payroll": null, "label": "Apr 26", "recon": true}, {"total": 1502, "head": {"Q1": 1282, "Q2": 67, "Q3": 98, "Q4": 55}, "opsSupport": 11.31, "q3pct": 6.5, "q4pct": 3.7, "directIndirect": 19.1, "tiers": {"W": 1349, "S": 133, "M": 20, "total": 1502}, "cost": null, "payroll": null, "label": "May 26", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "tiers": {"W": 1433, "S": 138, "M": 20, "total": 1591}, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "Jun 26", "recon": true}], "quarterly": [{"total": 1036, "head": {"Q1": 882, "Q2": 35, "Q3": 85, "Q4": 34}, "opsSupport": 14.01, "q3pct": 8.2, "q4pct": 3.3, "directIndirect": 25.2, "tiers": {"W": 917, "S": 108, "M": 11, "total": 1036}, "cost": null, "payroll": null, "label": "Q4 24", "recon": true}, {"total": 1041, "head": {"Q1": 882, "Q2": 38, "Q3": 86, "Q4": 35}, "opsSupport": 13.26, "q3pct": 8.3, "q4pct": 3.4, "directIndirect": 23.2, "tiers": {"W": 920, "S": 110, "M": 11, "total": 1041}, "cost": null, "payroll": null, "label": "Q1 25", "recon": true}, {"total": 1067, "head": {"Q1": 902, "Q2": 39, "Q3": 88, "Q4": 38}, "opsSupport": 12.86, "q3pct": 8.2, "q4pct": 3.6, "directIndirect": 23.1, "tiers": {"W": 941, "S": 114, "M": 12, "total": 1067}, "cost": null, "payroll": null, "label": "Q2 25", "recon": true}, {"total": 1082, "head": {"Q1": 902, "Q2": 44, "Q3": 93, "Q4": 43}, "opsSupport": 11.44, "q3pct": 8.6, "q4pct": 4.0, "directIndirect": 20.5, "tiers": {"W": 946, "S": 122, "M": 14, "total": 1082}, "cost": null, "payroll": null, "label": "Q3 25", "recon": true}, {"total": 1307, "head": {"Q1": 1106, "Q2": 56, "Q3": 95, "Q4": 50}, "opsSupport": 11.33, "q3pct": 7.3, "q4pct": 3.8, "directIndirect": 19.8, "tiers": {"W": 1162, "S": 126, "M": 19, "total": 1307}, "cost": null, "payroll": null, "label": "Q4 25", "recon": true}, {"total": 1410, "head": {"Q1": 1199, "Q2": 64, "Q3": 96, "Q4": 51}, "opsSupport": 11.26, "q3pct": 6.8, "q4pct": 3.6, "directIndirect": 18.7, "tiers": {"W": 1263, "S": 128, "M": 19, "total": 1410}, "cost": null, "payroll": null, "label": "Q1 26", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "tiers": {"W": 1433, "S": 138, "M": 20, "total": 1591}, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "Q2 26", "recon": true}], "yearly": [{"total": 395, "head": {"Q1": 301, "Q2": 13, "Q3": 67, "Q4": 14}, "opsSupport": 13.63, "q3pct": 17.0, "q4pct": 3.5, "directIndirect": 23.2, "tiers": {"W": 314, "S": 76, "M": 5, "total": 395}, "cost": null, "payroll": null, "label": "2019", "recon": true}, {"total": 508, "head": {"Q1": 407, "Q2": 15, "Q3": 70, "Q4": 16}, "opsSupport": 15.39, "q3pct": 13.8, "q4pct": 3.1, "directIndirect": 27.1, "tiers": {"W": 422, "S": 81, "M": 5, "total": 508}, "cost": null, "payroll": null, "label": "2020", "recon": true}, {"total": 630, "head": {"Q1": 517, "Q2": 22, "Q3": 73, "Q4": 18}, "opsSupport": 14.75, "q3pct": 11.6, "q4pct": 2.9, "directIndirect": 23.5, "tiers": {"W": 539, "S": 86, "M": 5, "total": 630}, "cost": null, "payroll": null, "label": "2021", "recon": true}, {"total": 839, "head": {"Q1": 715, "Q2": 26, "Q3": 77, "Q4": 21}, "opsSupport": 16.85, "q3pct": 9.2, "q4pct": 2.5, "directIndirect": 27.5, "tiers": {"W": 741, "S": 93, "M": 5, "total": 839}, "cost": null, "payroll": null, "label": "2022", "recon": true}, {"total": 1019, "head": {"Q1": 880, "Q2": 31, "Q3": 83, "Q4": 25}, "opsSupport": 17.2, "q3pct": 8.1, "q4pct": 2.5, "directIndirect": 28.4, "tiers": {"W": 911, "S": 103, "M": 5, "total": 1019}, "cost": null, "payroll": null, "label": "2023", "recon": true}, {"total": 1036, "head": {"Q1": 882, "Q2": 35, "Q3": 85, "Q4": 34}, "opsSupport": 14.01, "q3pct": 8.2, "q4pct": 3.3, "directIndirect": 25.2, "tiers": {"W": 917, "S": 108, "M": 11, "total": 1036}, "cost": null, "payroll": null, "label": "2024", "recon": true}, {"total": 1307, "head": {"Q1": 1106, "Q2": 56, "Q3": 95, "Q4": 50}, "opsSupport": 11.33, "q3pct": 7.3, "q4pct": 3.8, "directIndirect": 19.8, "tiers": {"W": 1162, "S": 126, "M": 19, "total": 1307}, "cost": null, "payroll": null, "label": "2025", "recon": true}, {"total": 1591, "head": {"Q1": 1350, "Q2": 83, "Q3": 100, "Q4": 58}, "opsSupport": 10.28, "q3pct": 6.3, "q4pct": 3.6, "directIndirect": 16.3, "tiers": {"W": 1433, "S": 138, "M": 20, "total": 1591}, "cost": {"Q1": 18678314, "Q2": 1126224, "Q3": 2279970, "Q4": 1870009}, "payroll": 23954517, "label": "2026", "recon": true}]}};
 /* ===== CONFIG — change before deploying (see README) ===== */
 const CONFIG={
   endpoint:"",                 // Apps Script Web App /exec URL. Empty = local cache only.
@@ -368,6 +432,7 @@ document.getElementById('tabs').addEventListener('click',e=>{
  const v=b.dataset.v;
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
  if(v==='trends')renderTrends(curCad);
+ if(v==='kpi')renderKPI();
  window.scrollTo(0,0);
 });
 document.getElementById('asofline').textContent='Baseline: '+SEED.meta.baseline+'  ·  Latest snapshot: '+SEED.meta.latestLabel+'  ·  '+SEED.meta.total.toLocaleString()+' employees · '+SEED.meta.units+' units';
@@ -449,6 +514,7 @@ function renderTrends(cad){
    `Workforce went from <b>${fmt(hca)}</b> to <b>${fmt(hcb)}</b> over the period (${hcb>hca?'+':''}${fmt(hcb-hca)}). ${hcb>hca*1.15&&q3b<q3a?'Growth is outpacing supervision — the gap is widening.':'Compare the pace against Q3 share to judge balance.'}`);
  setR('rMix','Why it matters','The mix shows whether expansion is balanced across the model or piling into one segment. A healthy footwear structure is roughly Q1 ~68–72%, Q2 ~12–16%, Q3 ~10–13%, Q4 ~5–7%.',
    `Direct labour (Q1) is the dominant and growing block. Watch that Q3 (amber) does not keep thinning as Q1 expands — that thinning is the central finding of this report.`);
+ renderPyramid(cad);
  setR('rCost',anyCost?'Why it matters':'Filling in over time','Payroll trend tells Finance where the wage bill is heading and whether cost-per-head is drifting. Cost is captured from each real monthly upload, so this chart becomes a true series as files accumulate.',
    anyCost?'The latest captured payroll is the real figure; reconstructed periods show headcount only and appear empty here by design.':'No real payroll captured yet for this cadence — upload monthly masters in the locked tab to populate it.');
 }
@@ -506,7 +572,10 @@ function buildPeriod(rows,label){
  const head={Q1:0,Q2:0,Q3:0,Q4:0},cost={Q1:0,Q2:0,Q3:0,Q4:0};let payroll=0;
  rows.forEach(r=>{const q=classifyRow(r);head[q]++;const g=parseFloat(r.OGross)||0;cost[q]+=g;payroll+=g;});
  const tot=rows.length;
+ let M=0;rows.forEach(r=>{const d=norm(r.DesigName);if(['manager','general manager','deputy manager'].some(k=>d.includes(k)))M++;});
+ const Wtier=head.Q1+head.Q2,staffLayer=head.Q3+head.Q4;
  return {label,total:tot,head,cost,payroll:Math.round(payroll),
+  tiers:{W:Wtier,S:Math.max(0,staffLayer-M),M:M,total:tot},
   opsSupport:+((head.Q1+head.Q3)/Math.max(1,head.Q2+head.Q4)).toFixed(2),
   q3pct:+(head.Q3/tot*100).toFixed(1),q4pct:+(head.Q4/tot*100).toFixed(1),
   directIndirect:+(head.Q1/Math.max(1,head.Q2)).toFixed(1),recon:false};
@@ -597,8 +666,136 @@ async function loadBackend(){
  if(curCad)renderTrends(curCad);
 }
 
+/* ---------- VALUE KPIs / EVI ---------- */
+const _F=SEED.latest.seg_coded,_PAY=SEED.latest.meta.payroll;
+const AUTO={q1hc:_F.Q1.head,q1cost:_F.Q1.cost,q2cost:_F.Q2.cost};
+const KDEF={
+ revenue:300000000,production:600000,
+ prevDowntime:110,curDowntime:95,machineUptime:94,prevDefect:5,curDefect:4,
+ prevProd:60,curProd:62,actualOutput:470000,maxCapacity:580000,lineEfficiency:58,costSaving:1500000,
+ turnover:12,hiringLeadTime:38,auditScore:82,itUptime:98.8,payrollAccuracy:99.2,
+ t_revPerEmp:250000,t_pairsPerEmp:500,t_dlpi:35,
+ t_downtime:25,t_uptime:96,t_supportRatio:8,t_defect:30,
+ t_prodImp:10,t_capUtil:90,t_lineEff:70,t_costSaving:2000000,
+ t_turnover:10,t_hireLead:30,t_audit:90,t_itUptime:99.5,t_payroll:99.9,
+ w_Q1:40,w_Q2:20,w_Q3:25,w_Q4:15
+};
+let KIN={...KDEF};
+const KPIS={
+ Q1:{name:'Labour Operations',through:'Production Output',items:[
+  {label:'Revenue per Q1 employee',formula:'Revenue \u00f7 Q1 headcount',need:['revenue'],val:i=>i.revenue/Math.max(1,AUTO.q1hc),tk:'t_revPerEmp',dir:'h',fmt:v=>'\u09f3'+fmt(v)},
+  {label:'Pairs produced per employee',formula:'Production \u00f7 Q1 headcount',need:['production'],val:i=>i.production/Math.max(1,AUTO.q1hc),tk:'t_pairsPerEmp',dir:'h',fmt:v=>fmt(v)+' pairs'},
+  {label:'Direct labour productivity',formula:'Q1 cost \u00f7 production (\u09f3/pair, lower better)',need:['production'],val:i=>AUTO.q1cost/Math.max(1,i.production),tk:'t_dlpi',dir:'l',fmt:v=>'\u09f3'+v.toFixed(1)+'/pair'}]},
+ Q2:{name:'Labour Ops Support',through:'Operational Reliability',items:[
+  {label:'Downtime reduction',formula:'(Prev \u2212 Current) \u00f7 Prev',need:['prevDowntime','curDowntime'],val:i=>(i.prevDowntime-i.curDowntime)/Math.max(1,i.prevDowntime)*100,tk:'t_downtime',dir:'h',fmt:v=>v.toFixed(1)+'%'},
+  {label:'Machine uptime',formula:'Maintenance effectiveness %',need:['machineUptime'],val:i=>i.machineUptime,tk:'t_uptime',dir:'h',fmt:v=>v+'%'},
+  {label:'Support cost ratio',formula:'Q2 cost \u00f7 Q1 cost (auto, lower better)',need:[],val:i=>AUTO.q2cost/Math.max(1,AUTO.q1cost)*100,tk:'t_supportRatio',dir:'l',fmt:v=>v.toFixed(1)+'%'},
+  {label:'Quality defect reduction',formula:'(Prev \u2212 Current) \u00f7 Prev',need:['prevDefect','curDefect'],val:i=>(i.prevDefect-i.curDefect)/Math.max(0.01,i.prevDefect)*100,tk:'t_defect',dir:'h',fmt:v=>v.toFixed(1)+'%'}]},
+ Q3:{name:'Staff Operations',through:'Productivity Improvement',items:[
+  {label:'Productivity improvement',formula:'(Current \u2212 Previous) \u00f7 Previous',need:['prevProd','curProd'],val:i=>(i.curProd-i.prevProd)/Math.max(0.01,i.prevProd)*100,tk:'t_prodImp',dir:'h',fmt:v=>v.toFixed(1)+'%'},
+  {label:'Capacity utilization',formula:'Actual \u00f7 maximum capacity',need:['actualOutput','maxCapacity'],val:i=>i.actualOutput/Math.max(1,i.maxCapacity)*100,tk:'t_capUtil',dir:'h',fmt:v=>v.toFixed(1)+'%'},
+  {label:'Line efficiency',formula:'Footwear line efficiency %',need:['lineEfficiency'],val:i=>i.lineEfficiency,tk:'t_lineEff',dir:'h',fmt:v=>v+'%'},
+  {label:'Cost saving generated',formula:'IE / improvement projects, \u09f3/yr',need:['costSaving'],val:i=>i.costSaving,tk:'t_costSaving',dir:'h',fmt:v=>'\u09f3'+fmt(v)}]},
+ Q4:{name:'Staff Ops Support',through:'Governance & Business Support',items:[
+  {label:'Employee turnover',formula:'HR \u2014 annual turnover % (lower better)',need:['turnover'],val:i=>i.turnover,tk:'t_turnover',dir:'l',fmt:v=>v+'%'},
+  {label:'Hiring lead time',formula:'HR \u2014 days to fill (lower better)',need:['hiringLeadTime'],val:i=>i.hiringLeadTime,tk:'t_hireLead',dir:'l',fmt:v=>v+' days'},
+  {label:'Audit compliance score',formula:'Compliance %',need:['auditScore'],val:i=>i.auditScore,tk:'t_audit',dir:'h',fmt:v=>v+'%'},
+  {label:'System availability',formula:'IT uptime %',need:['itUptime'],val:i=>i.itUptime,tk:'t_itUptime',dir:'h',fmt:v=>v+'%'},
+  {label:'Payroll accuracy',formula:'Finance \u2014 target 99.9%',need:['payrollAccuracy'],val:i=>i.payrollAccuracy,tk:'t_payroll',dir:'h',fmt:v=>v+'%'}]}
+};
+function kscore(v,t,dir){if(!isFinite(v)||!isFinite(t)||t==0)return 0;let s=dir==='h'?v/t*100:(v<=0?100:t/v*100);return Math.max(0,Math.min(100,Math.round(s)))}
+function scoreCol(s){return s>=85?C.teal:s>=70?C.amber:C.brick}
+function eviBand(e){return e>=85?'Excellent \u2014 value well ahead of cost':e>=75?'Strong \u2014 healthy value across quadrants':e>=60?'Developing \u2014 some quadrants lag':'Needs attention \u2014 value not keeping pace with cost'}
+let cvChartObj=null;
+function drawCV(val,cost){try{if(cvChartObj)cvChartObj.destroy();cvChartObj=new Chart(cvChart,{type:'bar',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[
+ {label:'Cost % of payroll',data:['Q1','Q2','Q3','Q4'].map(q=>cost[q]),backgroundColor:C.slate+'99',borderWidth:0},
+ {label:'Value score',data:['Q1','Q2','Q3','Q4'].map(q=>val[q]),backgroundColor:C.amber,borderWidth:0}]},
+ options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,padding:12}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+(c.datasetIndex===0?'%':'')}}},scales:{x:noGrid,y:{...yGrid,max:100}}}})}catch(e){console.warn('cv',e)}}
+function renderKPI(){
+ const panels=document.getElementById('kpiPanels');panels.innerHTML='';
+ let evi=0;const valScore={},costShare={};
+ ['Q1','Q2','Q3','Q4'].forEach(q=>{
+  const def=KPIS[q],scores=[];let rows='';
+  def.items.forEach(k=>{
+   const v=k.val(KIN),t=KIN[k.tk],s=kscore(v,t,k.dir);scores.push(s);
+   const fields=k.need.map(n=>`<input class="kin" data-k="${n}" type="number" value="${KIN[n]}"/>`).join('')||'<span class="auto">auto</span>';
+   rows+=`<div class="kpi-row"><div class="kpi-meta"><b>${k.label}</b><span>${k.formula}</span></div><div class="kpi-in">${fields}</div><div class="kpi-val">${k.fmt(v)}</div><div class="kpi-tgt">target <input class="kin" data-k="${k.tk}" type="number" value="${t}"/></div><div class="kpi-score"><div class="kbar"><i style="width:${s}%;background:${scoreCol(s)}"></i></div><b>${s}</b></div></div>`;
+  });
+  const qs=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);valScore[q]=qs;
+  const cost=SEED.latest.seg_coded[q].cost;costShare[q]=+(cost/_PAY*100).toFixed(1);
+  evi+=qs*KIN['w_'+q]/100;
+  panels.insertAdjacentHTML('beforeend',`<div class="card kpi-panel" style="border-top:4px solid ${QC[q]}"><div class="kpi-head"><div><span class="eyebrow">${q} \u00b7 ${def.name}</span><h3>Creates value through ${def.through}</h3></div><div class="kpi-headnums"><div><span>Cost</span><b>${fmtk(cost)} \u00b7 ${costShare[q]}%</b></div><div><span>Value score</span><b style="color:${scoreCol(qs)}">${qs}</b></div></div></div>${rows}</div>`);
+ });
+ evi=Math.round(evi*100)/100;
+ const e=document.getElementById('eviScore');e.textContent=evi;e.style.color=scoreCol(evi);
+ document.getElementById('eviBand').textContent=eviBand(evi);
+ document.getElementById('eviTable').innerHTML=['Q1','Q2','Q3','Q4'].map(q=>`<tr><td>${q} \u00b7 ${KPIS[q].name}</td><td><input class="kin wtin" data-k="w_${q}" type="number" value="${KIN['w_'+q]}"/>%</td><td>${valScore[q]}</td><td>${(valScore[q]*KIN['w_'+q]/100).toFixed(1)}</td></tr>`).join('');
+ drawCV(valScore,costShare);
+ document.querySelectorAll('[data-view=kpi] .kin').forEach(el=>{el.onchange=ev=>{let val=parseFloat(ev.target.value);if(isNaN(val))val=0;KIN[ev.target.dataset.k]=val;persistKPI();renderKPI();}});
+ persistKPI();
+}
+function loadKPI(){try{const s=localStorage.getItem('panda_ecm_kpi');if(s)KIN={...KDEF,...JSON.parse(s)}}catch(e){}}
+function persistKPI(){try{localStorage.setItem('panda_ecm_kpi',JSON.stringify(KIN))}catch(e){}}
+
+/* ---------- workforce pyramid ---------- */
+const TIER=[{k:'M',name:'Management',col:'#D98A2B'},{k:'S',name:'Staff',col:'#2E8B7F'},{k:'W',name:'Workers',col:'#5B7FB8'}];
+let pyrSel={monthly:null,quarterly:null,yearly:null};
+function buildPyramidSVG(ti){
+ const W=560,Hsvg=372,apexX=180,apexY=34,baseY=320,halfW=152,H=baseY-apexY,total=ti.total||1;
+ const trueF={M:ti.M/total,S:ti.S/total,W:ti.W/total};
+ // visual band heights: floor each tier so it stays visible, then renormalise. Labels carry exact figures.
+ const floor=0.06;
+ let vf={M:Math.max(trueF.M,floor),S:Math.max(trueF.S,floor),W:Math.max(trueF.W,floor)};
+ const vs=vf.M+vf.S+vf.W; vf={M:vf.M/vs,S:vf.S/vs,W:vf.W/vs};
+ const y1=apexY+H*vf.M, y2=apexY+H*(vf.M+vf.S);
+ const lx=y=>apexX-halfW*(y-apexY)/H, rx=y=>apexX+halfW*(y-apexY)/H;
+ const polys=[
+  {col:'#D98A2B',pts:[[apexX,apexY],[rx(y1),y1],[lx(y1),y1]]},
+  {col:'#2E8B7F',pts:[[lx(y1),y1],[rx(y1),y1],[rx(y2),y2],[lx(y2),y2]]},
+  {col:'#5B7FB8',pts:[[lx(y2),y2],[rx(y2),y2],[apexX+halfW,baseY],[apexX-halfW,baseY]]}];
+ let s=`<svg viewBox="0 0 ${W} ${Hsvg}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif">`;
+ polys.forEach(p=>s+=`<polygon points="${p.pts.map(q=>q.join(',')).join(' ')}" fill="${p.col}"/>`);
+ const items=[{name:'Management',y:apexY+H*vf.M/2,v:ti.M},
+              {name:'Staff',y:apexY+H*(vf.M+vf.S/2),v:ti.S},
+              {name:'Workers',y:apexY+H*(vf.M+vf.S+vf.W/2),v:ti.W}];
+ // declutter label y-positions (keep >= minGap apart), leaders angle back to true band centre
+ const minGap=44; let ly=items.map(m=>m.y);
+ for(let i=1;i<ly.length;i++) if(ly[i]<ly[i-1]+minGap) ly[i]=ly[i-1]+minGap;
+ const labX=392;
+ items.forEach((m,i)=>{
+  const startX=rx(m.y)+6, pct=(m.v/total*100).toFixed(1);
+  s+=`<polyline points="${startX},${m.y} ${labX-14},${m.y} ${labX-8},${ly[i]}" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1" stroke-dasharray="2 3"/>`;
+  s+=`<text x="${labX}" y="${ly[i]-3}" fill="#fff" font-size="15" font-weight="700" font-family="Archivo,sans-serif">${m.name}</text>`;
+  s+=`<text x="${labX}" y="${ly[i]+15}" fill="#9FBAB5" font-size="13" font-family="'IBM Plex Mono',monospace">${fmt(m.v)} &#183; ${pct}%</text>`;
+ });
+ s+=`<text x="${apexX}" y="${baseY+24}" text-anchor="middle" fill="#9FBAB5" font-size="12" font-family="'IBM Plex Mono',monospace">Total workforce &#8776; ${fmt(total)}</text>`;
+ s+=`<text x="${apexX}" y="${baseY+40}" text-anchor="middle" fill="#6E8A86" font-size="9.5" font-family="'IBM Plex Mono',monospace">bands sized for visibility &middot; figures exact</text>`;
+ s+=`</svg>`; return s;
+}
+function renderPyramid(cad){
+ const S=SERIES[cad]; if(!S||!S.length)return;
+ // chips
+ const chips=document.getElementById('pyrChips');chips.innerHTML='';
+ if(pyrSel[cad]==null||pyrSel[cad]>=S.length)pyrSel[cad]=S.length-1;
+ S.forEach((p,i)=>chips.insertAdjacentHTML('beforeend',`<button class="pyr-chip ${i===pyrSel[cad]?'on':''}" data-i="${i}">${p.label}</button>`));
+ chips.querySelectorAll('.pyr-chip').forEach(b=>b.onclick=()=>{pyrSel[cad]=+b.dataset.i;renderPyramid(cad);});
+ const p=S[pyrSel[cad]],ti=p.tiers;
+ document.getElementById('pyrSub').textContent='Period: '+p.label+(p.recon?'  · reconstructed':'  · captured');
+ document.getElementById('pyrSvg').innerHTML=buildPyramidSVG(ti);
+ // rationale with trend across the cadence
+ const first=S[0].tiers,last=S[S.length-1].tiers;
+ const mPctNow=(ti.M/ti.total*100).toFixed(1), sPctNow=(ti.S/ti.total*100).toFixed(1), wPctNow=(ti.W/ti.total*100).toFixed(1);
+ const perMgr=ti.M?Math.round(ti.W/ti.M):'—', perStaff=ti.S?Math.round(ti.W/ti.S):'—';
+ const mFirst=(first.M/first.total*100).toFixed(1), mLast=(last.M/last.total*100).toFixed(1);
+ const dirw=mLast>mFirst?'widened':(mLast<mFirst?'thinned':'held');
+ const cadword={monthly:'months',quarterly:'quarters',yearly:'years'}[cad];
+ document.getElementById('rPyr').innerHTML=`<span class="why">Why it matters for decisions</span>This period: <b>${perMgr} workers per manager</b> and <b>${perStaff} workers per staff member</b>. Management is ${mPctNow}% of the workforce, staff ${sPctNow}%, direct workers ${wPctNow}%. A very thin top (heavy base) means stretched spans of control and limited supervisory depth as headcount scales.<div class="read">Across the ${cadword} shown, the management layer ${dirw} from ${mFirst}% to ${mLast}% of the workforce. Use the chips above to compare any period &mdash; if the base keeps growing while the middle and top stay flat, the next hires should include supervisory and management capacity, not only line workers.</div>`;
+}
+
 /* ---------- init ---------- */
 overview();costValue();decisions();renderTrends('monthly');
+loadKPI();renderKPI();
+document.getElementById('kpiReset').onclick=()=>{KIN={...KDEF};persistKPI();renderKPI();};
 </script>
 </body>
 </html>
